@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Коммерческое портфолио веб-разработчика: создание адаптивных сайтов, лендингов и веб-приложений на чистом HTML5, CSS3 и современном JavaScript.">
+    <title>DEV.PORTFOLIO — Веб-разработчик</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Prevent flash of incorrect theme or language on initial load -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('portfolio_theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : (prefersDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+
+                var savedLang = localStorage.getItem('portfolio_lang');
+                if (savedLang === 'en' || savedLang === 'ru') {
+                    document.documentElement.setAttribute('lang', savedLang);
+                }
+            } catch (e) {
+                /* Ignore storage access errors in restricted environments */
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="js/translations.js" defer></script>
+    <script src="js/theme.js" defer></script>
+    <script src="js/projects.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+    <a href="#main-content" class="skip-link" data-i18n="a11y.skipToContent">Перейти к основному содержанию</a>
+
+    <!-- Site Header -->
+    <header class="site-header" id="site-header">
+        <!-- Compact contact strip (links rendered from CONTACTS in js/main.js) -->
+        <div class="header-topbar">
+            <div
+                class="container header-contacts"
+                id="header-contacts"
+                aria-label="Контактные данные"
+                data-i18n-aria="a11y.contactsBar"
+            ></div>
+        </div>
+
+        <div class="container header-inner">
+            <a href="#top" class="logo-box" aria-label="DEV.PORTFOLIO">
+                <span class="logo-char">D</span><span class="logo-char">E</span><span class="logo-char">V</span><span class="logo-char">.</span><span class="logo-char logo-char--thin">P</span><span class="logo-char logo-char--thin">O</span><span class="logo-char logo-char--thin">R</span><span class="logo-char logo-char--thin">T</span><span class="logo-char logo-char--thin">F</span><span class="logo-char logo-char--thin">O</span><span class="logo-char logo-char--thin">L</span><span class="logo-char logo-char--thin">I</span><span class="logo-char logo-char--thin">O</span>
+            </a>
+
+            <nav class="main-nav" id="main-nav" aria-label="Основная навигация" data-i18n-aria="a11y.mainNav">
+                <a href="#projects" class="nav-link" data-i18n="nav.projects">Проекты</a>
+                <a href="#services" class="nav-link" data-i18n="nav.services">Услуги</a>
+                <a href="#process" class="nav-link" data-i18n="nav.process">Процесс</a>
+                <a href="#contact" class="nav-link nav-link--cta" data-i18n="nav.contact">Контакты</a>
+            </nav>
+
+            <div class="header-controls">
+                <!-- Language Switcher -->
+                <div class="lang-switch" role="group" aria-label="Выбор языка" data-i18n-aria="a11y.langGroup">
+                    <button type="button" class="lang-btn is-active" data-lang="ru" aria-pressed="true">RU</button>
+                    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+
+                <!-- Theme Toggle -->
+                <button
+                    type="button"
+                    class="theme-toggle"
+                    id="theme-toggle"
+                    aria-label="Переключить тему оформления"
+                    data-i18n-aria="a11y.themeToggle"
+                    aria-pressed="false"
+                >
+                    <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button
+                    type="button"
+                    class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Открыть меню"
+                    data-i18n-aria="a11y.menuOpen"
+                    aria-expanded="false"
+                    aria-controls="mobile-drawer"
+                >
+                    <span class="menu-toggle__line"></span>
+                    <span class="menu-toggle__line"></span>
+                    <span class="menu-toggle__line"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div class="mobile-drawer" id="mobile-drawer" hidden>
+            <div class="container mobile-drawer__inner">
+                <nav class="mobile-nav" aria-label="Мобильная навигация" data-i18n-aria="a11y.mobileNav">
+                    <a href="#projects" class="mobile-nav__link" data-i18n="nav.projects">Проекты</a>
+                    <a href="#services" class="mobile-nav__link" data-i18n="nav.services">Услуги</a>
+                    <a href="#process" class="mobile-nav__link" data-i18n="nav.process">Процесс</a>
+                    <a href="#contact" class="mobile-nav__link mobile-nav__link--cta" data-i18n="nav.contact">Контакты</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero section" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero-layout">
+                    <div class="hero-copy">
+                        <div class="hero-badge reveal">
+                            <span class="hero-badge__dot" aria-hidden="true"></span>
+                            <span data-i18n="hero.badge">Веб-разработка под ключ</span>
+                        </div>
+
+                        <h1 id="hero-title" class="hero-text reveal" data-i18n-html="hero.title">
+                            Я автоматизирую рутину и создаю <strong>цифровые решения</strong>, <br>
+                            которые освобождают ваше время для бизнеса
+                        </h1>
+
+                        <p class="hero-subtitle reveal" data-i18n="hero.subtitle">
+                            Создаю цифровые решения для бизнеса: сайты и веб-продукты, презентацию товаров с помощью 3D-моделирования, интерактивные интерфейсы и инструменты для повышения узнаваемости бренда.
+                        </p>
+
+                        <div class="hero-actions reveal">
+                            <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaSecondary">Смотреть проекты</a>
+                        </div>
+                    </div>
+
+                    <figure class="hero-visual reveal">
+                        <img
+                            src="assets/images/hero-sculpture.png"
+                            alt="Иллюстрация: скульптурная голова с низкополигональной половиной и инструментами скульптора"
+                            data-i18n-alt="hero.visualAlt"
+                            width="307"
+                            height="278"
+                            decoding="async"
+                        >
+                    </figure>
+                </div>
+
+                <!-- Signature Feature Icons Row -->
+                <div class="features-row reveal" aria-label="Ключевые качества разработки" data-i18n-aria="a11y.featuresRow">
+                    <article class="feature-item">
+                        <div class="icon-circle" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="5" y="2" width="14" height="20" rx="2.5"></rect>
+                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h2 class="feature-item__title">
+                            <strong data-i18n="features.responsive.strong">Адаптивные</strong>
+                            <span data-i18n="features.responsive.sub">под все устройства</span>
+                        </h2>
+                    </article>
+
+                    <article class="feature-item">
+                        <div class="icon-circle" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2 3 7v10l9 5 9-5V7l-9-5z"></path>
+                                <path d="M3 7l9 5 9-5"></path>
+                                <path d="M12 22V12"></path>
+                            </svg>
+                        </div>
+                        <h2 class="feature-item__title">
+                            <strong data-i18n="features.product3d.strong">3D визуализация продуктов</strong>
+                        </h2>
+                    </article>
+
+                    <article class="feature-item">
+                        <div class="icon-circle" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"></path>
+                                <path d="M15 8a5 5 0 0 1 0 8"></path>
+                                <path d="M18 5a9 9 0 0 1 0 14"></path>
+                            </svg>
+                        </div>
+                        <h2 class="feature-item__title">
+                            <strong data-i18n="features.brand.strong">Цифровая узнаваемость бренда</strong>
+                        </h2>
+                    </article>
+
+                    <article class="feature-item">
+                        <div class="icon-circle" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                            </svg>
+                        </div>
+                        <h2 class="feature-item__title">
+                            <strong data-i18n="features.turnkey.strong">Готовые</strong>
+                            <span data-i18n="features.turnkey.sub">решения под ключ</span>
+                        </h2>
+                    </article>
+
+                    <article class="feature-item">
+                        <div class="icon-circle" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+                        </div>
+                        <h2 class="feature-item__title">
+                            <strong data-i18n="features.process.strong">Оптимизация ежедневных процессов</strong>
+                            <span data-i18n="features.process.sub">для бизнеса</span>
+                        </h2>
+                    </article>
+
+                    <article class="feature-item">
+                        <div class="icon-circle" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="8" width="16" height="12" rx="3"></rect>
+                                <path d="M12 4v4"></path>
+                                <circle cx="12" cy="3" r="1"></circle>
+                                <line x1="9" y1="13" x2="9" y2="14"></line>
+                                <line x1="15" y1="13" x2="15" y2="14"></line>
+                                <path d="M9 17h6"></path>
+                            </svg>
+                        </div>
+                        <h2 class="feature-item__title">
+                            <strong data-i18n="features.aiAgents.strong">Внедрение ИИ, ИИ-агентов</strong>
+                        </h2>
+                    </article>
+
+                    <article class="feature-item">
+                        <div class="icon-circle" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
+                                <path d="M3 12a9 3 0 0 0 18 0"></path>
+                            </svg>
+                        </div>
+                        <h2 class="feature-item__title">
+                            <strong data-i18n="features.dataAI.strong">Интеллектуальная ИИ работа с оптимизацией базы данных / клиентов</strong>
+                            <span data-i18n="features.dataAI.sub">маркетинговое решение</span>
+                        </h2>
+                    </article>
+
+                    <article class="feature-item">
+                        <div class="icon-circle" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <circle cx="12" cy="12" r="3.6"></circle>
+                                <line x1="5.64" y1="5.64" x2="9.46" y2="9.46"></line>
+                                <line x1="14.54" y1="14.54" x2="18.36" y2="18.36"></line>
+                                <line x1="18.36" y1="5.64" x2="14.54" y2="9.46"></line>
+                                <line x1="9.46" y1="14.54" x2="5.64" y2="18.36"></line>
+                            </svg>
+                        </div>
+                        <h2 class="feature-item__title">
+                            <strong data-i18n="features.support.strong">Поддержка проекта</strong>
+                            <span data-i18n="features.support.sub">после запуска и развитие</span>
+                        </h2>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section" aria-labelledby="projects-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow" data-i18n="projects.eyebrow">Портфолио</span>
+                    <h2 id="projects-title" class="section-title" data-i18n="projects.title">Мои проекты</h2>
+                    <p class="section-subtitle" data-i18n="projects.subtitle">
+                        Сайты и веб-продукты, которые я сделал: от лендингов до приложений с автоматизацией.
+                    </p>
+                </div>
+
+                <!-- Project tiles: replace href="#" with the link to each project site -->
+                <div class="project-tiles reveal">
+                    <a class="project-tile" href="#">
+                        <span class="project-tile__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+                            </svg>
+                        </span>
+                        <h3 class="project-tile__title" data-i18n="projects.tiles.landing.title">Лендинг</h3>
+                        <p class="project-tile__desc" data-i18n="projects.tiles.landing.desc">
+                            Одностраничный сайт под запуск продукта или услуги: структура, акценты и быстрый старт.
+                        </p>
+                    </a>
+
+                    <a class="project-tile" href="#">
+                        <span class="project-tile__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 21h18"></path>
+                                <path d="M5 21V7l8-4v18"></path>
+                                <path d="M19 21V11l-6-4"></path>
+                                <line x1="9" y1="9" x2="9" y2="9.01"></line>
+                                <line x1="9" y1="13" x2="9" y2="13.01"></line>
+                                <line x1="9" y1="17" x2="9" y2="17.01"></line>
+                            </svg>
+                        </span>
+                        <h3 class="project-tile__title" data-i18n="projects.tiles.corporate.title">Корпоративный сайт</h3>
+                        <p class="project-tile__desc" data-i18n="projects.tiles.corporate.desc">
+                            Многостраничный сайт компании: услуги, кейсы и понятная навигация для клиентов.
+                        </p>
+                    </a>
+
+                    <a class="project-tile" href="#">
+                        <span class="project-tile__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+                                <path d="M8 21h8"></path>
+                                <path d="M12 18v3"></path>
+                            </svg>
+                        </span>
+                        <h3 class="project-tile__title" data-i18n="projects.tiles.webapp.title">Веб-приложение</h3>
+                        <p class="project-tile__desc" data-i18n="projects.tiles.webapp.desc">
+                            Интерактивный интерфейс с личным кабинетом, данными и автоматизацией процессов. Образовательные веб-приложения, интерактивные обучающие платформы, онлайн-тренажёры, цифровые образовательные решения.
+                        </p>
+                    </a>
+
+                    <a class="project-tile" href="#">
+                        <span class="project-tile__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"></path>
+                                <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"></path>
+                            </svg>
+                        </span>
+                        <h3 class="project-tile__title" data-i18n="projects.tiles.ai.title">AI-решение</h3>
+                        <p class="project-tile__desc" data-i18n="projects.tiles.ai.desc">
+                            ИИ-агент или интеграция ИИ в бизнес-процессы: помощники, обработка заявок, аналитика.
+                        </p>
+                    </a>
+
+                    <a class="project-tile" href="#">
+                        <span class="project-tile__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                        </span>
+                        <h3 class="project-tile__title" data-i18n="projects.tiles.store.title">Интернет-магазин</h3>
+                        <p class="project-tile__desc" data-i18n="projects.tiles.store.desc">
+                            Каталог, корзина и приём заказов: удобный магазин с адаптивной вёрсткой и понятной логикой покупки.
+                        </p>
+                    </a>
+
+                    <div class="project-tile">
+                        <span class="project-tile__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </span>
+                        <h3 class="project-tile__title" data-i18n="projects.tiles.portfolio.title">Портфолио</h3>
+                        <p class="project-tile__desc" data-i18n="projects.tiles.portfolio.desc">
+                            Мои избранные работы и кейсы.
+                        </p>
+                        <div class="portfolio-mini-grid">
+                            <a href="#" target="_blank"><img src="https://placehold.co/600x400/eeeeee/333333?text=Project+1" alt="Project 1"></a>
+                            <a href="#" target="_blank"><img src="https://placehold.co/600x400/eeeeee/333333?text=Project+2" alt="Project 2"></a>
+                            <a href="#" target="_blank"><img src="https://placehold.co/600x400/eeeeee/333333?text=Project+3" alt="Project 3"></a>
+                            <a href="#" target="_blank"><img src="https://placehold.co/600x400/eeeeee/333333?text=Project+4" alt="Project 4"></a>
+                            <a href="#" target="_blank" class="portfolio-mini-grid__item--wide"><img src="https://placehold.co/600x400/eeeeee/333333?text=Project+5" alt="Project 5"></a>
+                        </div>
+                    </div>
+
+                    <a class="project-tile" href="#">
+                        <span class="project-tile__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </span>
+                        <h3 class="project-tile__title" data-i18n="projects.tiles.bot.title">Telegram-бот / автоматизация</h3>
+                        <p class="project-tile__desc" data-i18n="projects.tiles.bot.desc">
+                            Чат-бот или автоматизация общения в Telegram: ответы, приём заявок и интеграция с сервисами.
+                        </p>
+                    </a>
+
+                    <a class="project-tile" href="#">
+                        <span class="project-tile__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                        </span>
+                        <h3 class="project-tile__title" data-i18n="projects.tiles.dashboard.title">Дашборд / аналитика</h3>
+                        <p class="project-tile__desc" data-i18n="projects.tiles.dashboard.desc">
+                            Панель управления с графиками, метриками и данными для контроля бизнес-процессов.
+                        </p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section section--alt" aria-labelledby="services-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow" data-i18n="services.eyebrow">Услуги</span>
+                    <h2 id="services-title" class="section-title" data-i18n="services.title">Чем я могу помочь вашему бизнесу</h2>
+                    <p class="section-subtitle" data-i18n="services.subtitle">
+                        Подбираю оптимальный формат сайта под вашу задачу — от лаконичного одностраничника до структурированного сайта компании.
+                    </p>
+                </div>
+
+                <div class="cards-grid cards-grid--3">
+                    <article class="service-card reveal">
+                        <div class="service-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title" data-i18n="services.items.scratch.title">Разработка сайтов с нуля</h3>
+                        <p class="service-card__desc" data-i18n="services.items.scratch.desc">
+                            Полный цикл создания веб-интерфейса: продуманная структура, индивидуальный визуальный стиль, чистая вёрстка и интерактивность.
+                        </p>
+                        <button type="button" class="service-card__cta" data-service-key="scratch" data-i18n="services.orderBtn">
+                            Обсудить услугу
+                        </button>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div class="service-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                                <line x1="7" y1="9" x2="17" y2="9"></line>
+                                <line x1="7" y1="13" x2="13" y2="13"></line>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title" data-i18n="services.items.card.title">Поддержка и развитие веб-проектов</h3>
+                        <p class="service-card__desc" data-i18n="services.items.card.desc">
+                            Техническое сопровождение, оптимизация производительности, обновление функциональности и внедрение новых решений для стабильной и эффективной работы вашего сайта.
+                        </p>
+                        <button type="button" class="service-card__cta" data-service-key="card" data-i18n="services.orderBtn">
+                            Обсудить услугу
+                        </button>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div class="service-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title" data-i18n="services.items.landing.title">Лендинги</h3>
+                        <p class="service-card__desc" data-i18n="services.items.landing.desc">
+                            Конверсионные посадочные страницы под продукт, услугу или запуск с чёткими акцентами, понятными призывами к действию и быстрой загрузкой.
+                        </p>
+                        <button type="button" class="service-card__cta" data-service-key="landing" data-i18n="services.orderBtn">
+                            Обсудить услугу
+                        </button>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div class="service-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title" data-i18n="services.items.business.title">Интеллектуальные решения, базы данных и автоматизация</h3>
+                        <p class="service-card__desc" data-i18n="services.items.business.desc">
+                            Разработка и интеграция баз данных, внедрение инструментов искусственного интеллекта и автоматизация бизнес-процессов.
+                        </p>
+                        <button type="button" class="service-card__cta" data-service-key="business" data-i18n="services.orderBtn">
+                            Обсудить услугу
+                        </button>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div class="service-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 21h18"></path>
+                                <path d="M5 21V7l8-4v18"></path>
+                                <path d="M19 21V11l-6-4"></path>
+                                <line x1="9" y1="9" x2="9" y2="9.01"></line>
+                                <line x1="9" y1="13" x2="9" y2="13.01"></line>
+                                <line x1="9" y1="17" x2="9" y2="17.01"></line>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title" data-i18n="services.items.corporate.title">Корпоративные решения для вашего бизнеса</h3>
+                        <p class="service-card__desc" data-i18n="services.items.corporate.desc">
+                            Разработка современных корпоративных веб-сайтов, которые формируют профессиональный имидж компании, представляют ваши услуги и продукты, помогают привлекать клиентов и выстраивать доверие к вашему бизнесу.
+                        </p>
+                        <button type="button" class="service-card__cta" data-service-key="corporate" data-i18n="services.orderBtn">
+                            Обсудить услугу
+                        </button>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div class="service-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title" data-i18n="services.items.redesign.title">AI — искусственный интеллект</h3>
+                        <p class="service-card__desc" data-i18n="services.items.redesign.desc">
+                            AI Agent — ИИ-агент. Внедряем современные технологии искусственного интеллекта в веб-продукты и бизнес-процессы. Создаём интеллектуальных помощников, автоматизируем задачи и разрабатываем AI-решения.
+                        </p>
+                        <button type="button" class="service-card__cta" data-service-key="redesign" data-i18n="services.orderBtn">
+                            Обсудить услугу
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Process Section -->
+        <section id="process" class="section section--alt" aria-labelledby="process-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow" data-i18n="process.eyebrow">Этапы сотрудничества</span>
+                    <h2 id="process-title" class="section-title" data-i18n="process.title">Процесс работы</h2>
+                    <p class="section-subtitle" data-i18n="process.subtitle">
+                        Последовательный и предсказуемый путь от первой идеи до готового сайта.
+                    </p>
+                </div>
+
+                <ol class="process-steps">
+                    <li class="process-step reveal">
+                        <div class="process-step__marker" aria-hidden="true">1</div>
+                        <div class="process-step__body">
+                            <h3 class="process-step__title" data-i18n="process.steps.step1.title">Обсуждение задачи</h3>
+                            <p class="process-step__desc" data-i18n="process.steps.step1.desc">
+                                Изучаем цели продукта или сайта, целевую аудиторию, необходимый состав разделов и желаемые акценты.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="process-step reveal">
+                        <div class="process-step__marker" aria-hidden="true">2</div>
+                        <div class="process-step__body">
+                            <h3 class="process-step__title" data-i18n="process.steps.step2.title">Разработка индивидуального продукта или сайта</h3>
+                            <p class="process-step__desc" data-i18n="process.steps.step2.desc">
+                                Внедряем новейшие ИИ-решения, используем оптимизацию клиентской базы, интегрируем с другими продуктами.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="process-step reveal">
+                        <div class="process-step__marker" aria-hidden="true">3</div>
+                        <div class="process-step__body">
+                            <h3 class="process-step__title" data-i18n="process.steps.step3.title">Тестирование и готовый проект</h3>
+                            <p class="process-step__desc" data-i18n="process.steps.step3.desc">
+                                Тестируем проект, показываем его вам, утверждаем, объясняем все просто и передаем все права вам. При договоренности можем заниматься поддержкой проекта.
+                            </p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section" aria-labelledby="contact-title">
+            <div class="container">
+                <div class="contact-panel reveal">
+                    <div class="section-header">
+                        <span class="section-eyebrow" data-i18n="contact.eyebrow">Связаться</span>
+                        <h2 id="contact-title" class="section-title" data-i18n="contact.title">
+                            Готовы обсудить ваш проект?
+                        </h2>
+                    </div>
+
+                    <!-- Contact cards are generated from CONTACTS in js/main.js -->
+                    <div id="contact-links" class="contact-links"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="logo-box logo-box--sm">DEV<span>.PORTFOLIO</span></span>
+                <p class="footer-copy" data-i18n="footer.copy">
+                    © 2024–2026 DEV.PORTFOLIO. Сделано с любовью к чистому коду.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#projects" data-i18n="nav.projects">Проекты</a>
+                <a href="#services" data-i18n="nav.services">Услуги</a>
+                <a href="#process" data-i18n="nav.process">Процесс</a>
+                <a href="#contact" data-i18n="nav.contact">Контакты</a>
+                <a href="#top" class="back-to-top" data-i18n="footer.top">Наверх ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Modal (Used for Python Trainer Demo & Dynamic Project Details) -->
+    <div class="modal-backdrop" id="app-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-dialog" tabindex="-1">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title"></h3>
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="modal-close"
+                    aria-label="Закрыть окно"
+                    data-i18n-aria="a11y.modalClose"
+                >
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Live Notification Toast -->
+    <div class="toast" id="app-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

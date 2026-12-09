@@ -1,0 +1,271 @@
+/* ==========================================================================
+   Responsive Breakpoints (1920px -> 360px)
+   ========================================================================== */
+
+/* Large Desktops (1440px - 1920px+) */
+@media (min-width: 1440px) {
+    .container {
+        max-width: 1200px;
+    }
+}
+
+/* Laptops & Small Desktops (<= 1120px) */
+@media (max-width: 1120px) {
+    .process-steps {
+        gap: 18px;
+    }
+}
+
+/* Tablets Landscape / Small Laptops (<= 1024px) */
+@media (max-width: 1024px) {
+    .section {
+        padding: 72px 0;
+    }
+
+    .main-nav {
+        gap: 16px;
+    }
+
+    .header-contacts {
+        gap: 20px;
+    }
+
+    .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .hero-visual {
+        justify-self: center;
+    }
+
+    .about-grid,
+    .showcase-content {
+        grid-template-columns: 1fr;
+    }
+
+    .showcase-text p {
+        max-width: none;
+    }
+
+    .projects-grid,
+    .cards-grid--3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contact-panel {
+        padding: 36px;
+    }
+}
+
+/* Tablets Portrait & Large Phones (<= 860px) */
+@media (max-width: 860px) {
+    .main-nav {
+        display: none;
+    }
+
+    .header-contacts {
+        gap: 16px;
+        min-height: 34px;
+        font-size: 0.76rem;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+    }
+
+    .contact-links {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tablets & Mobile (<= 768px) */
+@media (max-width: 768px) {
+    .section {
+        padding: 60px 0;
+    }
+
+    .hero {
+        padding-top: 40px;
+        padding-bottom: 60px;
+    }
+
+    .hero-visual img {
+        width: 140px;
+    }
+
+    .features-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 48px;
+    }
+
+    .showcase-banner {
+        padding: 34px 24px;
+        border-radius: 20px;
+    }
+
+    .projects-grid,
+    .cards-grid--3,
+    .process-steps,
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .project-tiles {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .projects-empty {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px 22px;
+    }
+
+    .contact-panel {
+        padding: 28px 22px;
+        border-radius: 20px;
+    }
+
+    .contact-panel .section-header {
+        margin-bottom: 28px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Narrow Phones (<= 600px) — icon-only messengers keep the strip compact */
+@media (max-width: 600px) {
+    .header-contacts {
+        gap: 4px;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .header-contact {
+        padding: 0 8px;
+        min-height: 34px;
+        border-radius: 8px;
+    }
+
+    .header-contact:hover {
+        background-color: var(--bg-elevated);
+    }
+
+    .header-contact--telegram .header-contact__value,
+    .header-contact--whatsapp .header-contact__value {
+        display: none;
+    }
+
+    .header-contact--email .header-contact__value {
+        max-width: 200px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+/* Small Smartphones (430px, 390px, 360px) */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    html {
+        scroll-padding-top: 108px;
+    }
+
+    .header-inner {
+        min-height: 66px;
+        gap: 10px;
+    }
+
+
+    .logo-box {
+        padding: 9px 12px;
+        font-size: 1rem;
+    }
+
+    .lang-btn {
+        padding: 5px 8px;
+        font-size: 0.74rem;
+    }
+
+    .theme-toggle,
+    .menu-toggle {
+        width: 36px;
+        height: 36px;
+    }
+
+    .hero-actions,
+    .btn-group,
+    .form-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-actions .btn,
+    .btn-group .btn,
+    .form-actions .btn {
+        width: 100%;
+    }
+
+    .icon-circle {
+        width: 68px;
+        height: 68px;
+    }
+
+    .showcase-banner {
+        padding: 24px 16px;
+    }
+
+    .mockup {
+        border-width: 6px;
+        border-bottom-width: 10px;
+    }
+
+    .mockup-code {
+        padding: 14px;
+        font-size: 0.8rem;
+    }
+
+    .projects-empty__content {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .demo-trainer__fields {
+        grid-template-columns: 1fr;
+    }
+
+    .toast {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        text-align: center;
+    }
+}
+
+/* Ultra-narrow viewports (360px) */
+@media (max-width: 360px) {
+    .logo-box {
+        font-size: 0.92rem;
+        padding: 8px 10px;
+    }
+
+
+    .header-controls {
+        gap: 6px;
+    }
+
+    .features-row {
+        gap: 10px;
+    }
+
+    .feature-item {
+        padding: 10px 4px;
+    }
+}

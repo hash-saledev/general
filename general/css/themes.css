@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Theme Variables — Light Mode (Default) & Dark Mode
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+    color-scheme: light;
+
+    /* Surfaces */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f6f7f9;
+    --bg-card: #ffffff;
+    --bg-elevated: #ffffff;
+    --bg-glass: rgba(255, 255, 255, 0.82);
+    --bg-subtle: #f1f3f5;
+
+    /* Typography */
+    --text-primary: #1d1d1f;
+    --text-secondary: #4a4a4f;
+    --text-muted: #76767c;
+    --text-hero-light: #94949c;
+
+    /* Brand Accents (Preserved from original concept) */
+    --accent-red: #f17b76;
+    --accent-red-hover: #e4635e;
+    --accent-red-soft: rgba(241, 123, 118, 0.12);
+
+    --accent-mint: #2ee5c2;
+    --accent-mint-soft: rgba(46, 229, 194, 0.18);
+
+    /* Project Tiles (Light Mode) */
+    --tile-border: #1d1d1f;
+    --tile-shadow: #1d1d1f;
+    --tile-icon-bg: #ffd84d;
+    --tile-icon-fg: #1d1d1f;
+
+    /* Showcase Banner Tokens (Light Mode) */
+    --showcase-bg: #2ee5c2;
+    --showcase-grid: rgba(255, 255, 255, 0.2);
+    --showcase-border: #1d1d1f;
+    --showcase-title: #1d1d1f;
+    --showcase-text: rgba(29, 29, 31, 0.78);
+    --showcase-tag-bg: rgba(255, 255, 255, 0.45);
+    --showcase-btn-solid-bg: #1d1d1f;
+    --showcase-btn-solid-text: #ffffff;
+    --showcase-btn-outline-border: #1d1d1f;
+    --showcase-btn-outline-text: #1d1d1f;
+
+    /* Borders & Dividers */
+    --border-subtle: rgba(29, 29, 31, 0.08);
+    --border-medium: rgba(29, 29, 31, 0.15);
+    --border-strong: #1d1d1f;
+
+    /* Elevation Shadows */
+    --shadow-xs: 0 2px 6px rgba(15, 23, 42, 0.04);
+    --shadow-sm: 0 6px 20px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 14px 36px rgba(15, 23, 42, 0.09);
+    --shadow-lg: 0 24px 56px rgba(15, 23, 42, 0.14);
+
+    /* Code Mockup */
+    --mockup-bg: #ffffff;
+    --mockup-header-bg: #f6f7f9;
+    --mockup-frame: #1d1d1f;
+    --mockup-text: #24292e;
+    --mockup-output-bg: #f1f5f9;
+    --code-kw: #d73a49;
+    --code-str: #032f62;
+    --code-fn: #6f42c1;
+    --code-num: #005cc5;
+    --code-var: #24292e;
+
+    /* Focus & Gradients */
+    --focus-ring: 0 0 0 3px rgba(241, 123, 118, 0.42);
+    --hero-glow-1: rgba(241, 123, 118, 0.1);
+    --hero-glow-2: rgba(46, 229, 194, 0.12);
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Surfaces */
+    --bg-primary: #0e1015;
+    --bg-secondary: #14171f;
+    --bg-card: #181c26;
+    --bg-elevated: #1e2330;
+    --bg-glass: rgba(14, 16, 21, 0.84);
+    --bg-subtle: #222736;
+
+    /* Typography */
+    --text-primary: #f3f4f6;
+    --text-secondary: #c2c6d1;
+    --text-muted: #8b92a5;
+    --text-hero-light: #8b92a5;
+
+    /* Brand Accents */
+    --accent-red: #f48681;
+    --accent-red-hover: #f79b97;
+    --accent-red-soft: rgba(244, 134, 129, 0.15);
+
+    --accent-mint: #2ee5c2;
+    --accent-mint-soft: rgba(46, 229, 194, 0.14);
+
+    /* Project Tiles (Dark Mode) */
+    --tile-border: #f3f4f6;
+    --tile-shadow: #2ee5c2;
+    --tile-icon-bg: #ffd84d;
+    --tile-icon-fg: #1d1d1f;
+
+    /* Showcase Banner Tokens (Dark Mode — rich deep emerald-slate with mint accents) */
+    --showcase-bg: #102926;
+    --showcase-grid: rgba(46, 229, 194, 0.08);
+    --showcase-border: #2ee5c2;
+    --showcase-title: #f3f4f6;
+    --showcase-text: #bfd4d0;
+    --showcase-tag-bg: rgba(46, 229, 194, 0.16);
+    --showcase-btn-solid-bg: #2ee5c2;
+    --showcase-btn-solid-text: #0b1917;
+    --showcase-btn-outline-border: #2ee5c2;
+    --showcase-btn-outline-text: #2ee5c2;
+
+    /* Borders & Dividers */
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-medium: rgba(255, 255, 255, 0.14);
+    --border-strong: rgba(255, 255, 255, 0.28);
+
+    /* Elevation Shadows */
+    --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.6);
+
+    /* Code Mockup */
+    --mockup-bg: #0c0f14;
+    --mockup-header-bg: #161b22;
+    --mockup-frame: #27303f;
+    --mockup-text: #e6edf3;
+    --mockup-output-bg: #131820;
+    --code-kw: #ff7b72;
+    --code-str: #a5d6ff;
+    --code-fn: #d2a8ff;
+    --code-num: #79c0ff;
+    --code-var: #e6edf3;
+
+    /* Focus & Gradients */
+    --focus-ring: 0 0 0 3px rgba(46, 229, 194, 0.38);
+    --hero-glow-1: rgba(244, 134, 129, 0.11);
+    --hero-glow-2: rgba(46, 229, 194, 0.09);
+}
+
+/* Smooth transitions when switching themes */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+    transition:
+        background-color 0.28s ease,
+        color 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.28s ease !important;
+}
