@@ -359,12 +359,6 @@
                 event.preventDefault();
             });
         });
-
-        document.querySelectorAll('.portfolio-mini-grid a[href="#"]').forEach(function (link) {
-            link.addEventListener('click', function (event) {
-                event.preventDefault();
-            });
-        });
     }
 
     /* ==========================================================================

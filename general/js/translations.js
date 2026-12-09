@@ -108,8 +108,8 @@
                         desc: 'Каталог, корзина и приём заказов: удобный магазин с адаптивной вёрсткой и понятной логикой покупки.'
                     },
                     portfolio: {
-                        title: 'Портфолио',
-                        desc: 'Мои избранные работы и кейсы.'
+                        title: 'Портфолио / личный бренд',
+                        desc: 'Сайт-визитка или портфолио специалиста и студии: проекты, навыки и контакты в одном месте.'
                     },
                     bot: {
                         title: 'Telegram-бот / автоматизация',
@@ -389,8 +389,8 @@
                         desc: 'A catalog, cart and order flow: a convenient store with a responsive layout and clear purchase logic.'
                     },
                     portfolio: {
-                        title: 'Portfolio',
-                        desc: 'My selected works and case studies.'
+                        title: 'Portfolio / personal brand',
+                        desc: 'A business card or portfolio site: projects, skills and contacts in one place.'
                     },
                     bot: {
                         title: 'Telegram bot / automation',
@@ -406,8 +406,8 @@
                         desc: 'A catalog, cart and order flow: a convenient store with a responsive layout and clear purchase logic.'
                     },
                     portfolio: {
-                        title: 'Portfolio',
-                        desc: 'My selected works and case studies.'
+                        title: 'Portfolio / personal brand',
+                        desc: 'A business card or portfolio site: projects, skills and contacts in one place.'
                     },
                     bot: {
                         title: 'Telegram bot / automation',
