@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Pixel Grid — stepped transparent grid background layer
+   Markup:  <div class="pixel-grid" data-pixel-grid aria-hidden="true"></div>
+   Script:  js/pixel-grid.js
+   ========================================================================== */
+
+.pixel-grid {
+    --pixel-grid-line: rgba(0, 150, 255, 0.4);
+    --pixel-grid-cell-hover: rgba(0, 150, 255, 0.1);
+
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: transparent;
+
+    /* soft fade on the left / right edges only — the stepped top stays crisp */
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
+
+[data-theme="dark"] .pixel-grid {
+    --pixel-grid-line: rgba(64, 175, 255, 0.46);
+    --pixel-grid-cell-hover: rgba(64, 175, 255, 0.14);
+}
+
+.pixel-grid svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* 1px vector outlines, no fill */
+.pixel-grid__lines {
+    fill: none;
+    stroke: var(--pixel-grid-line);
+    stroke-width: 1;
+    stroke-linejoin: miter;
+    shape-rendering: crispEdges;
+    transition: stroke 240ms ease;
+}
+
+/* empty cells that light up on hover */
+.pixel-grid__cell {
+    fill: transparent;
+    stroke: none;
+    transition: fill 160ms ease;
+}
+
+.pixel-grid__cell.is-hot {
+    fill: var(--pixel-grid-cell-hover);
+}
+
+/* real content has to stay above the decorative layer */
+.hero > .container {
+    position: relative;
+    z-index: 1;
+}

@@ -85,6 +85,7 @@
                 eyebrow: 'Портфолио',
                 title: 'Мои проекты',
                 subtitle: 'Сайты и веб-продукты, которые я сделал: от лендингов до приложений с автоматизацией.',
+                preview: 'Открыть проект в новой вкладке',
                 tiles: {
                     landing: {
                         title: 'Лендинг',
@@ -367,6 +368,7 @@
                 eyebrow: 'Portfolio',
                 title: 'My projects',
                 subtitle: 'Websites and web products I have built: from landing pages to apps with automation.',
+                preview: 'Open project in a new tab',
                 tiles: {
                     landing: {
                         title: 'Landing page',
