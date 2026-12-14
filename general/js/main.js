@@ -1,37 +1,35 @@
 /* ==========================================================================
    Main Interface Logic
-   Language switching, mobile menu, scroll reveal, mockup demo,
-   brief builder, contact channels, modal and toasts.
+   Language switching (RU / EN / AR), mobile menu, scroll reveal,
+   contact channels (Email / Telegram / Zoom), modal and toasts.
    ========================================================================== */
 
 (function () {
     'use strict';
 
-    /* ===== Header contacts =====
-       Single source of truth for the contact links in the header and contact section.
-       Replace the three values below with real details.
-       Links are generated automatically:
-         - email    -> mailto:
-         - telegram -> https://t.me/<username>  ("@" is optional)
-         - whatsapp -> https://wa.me/<digits>   (spaces, + and dashes are safe) */
+    /* ===== Contact channels =====
+       Single source of truth for the contact links in the header and the
+       contact section. Zoom is a lookup by email, not a profile link. */
     var CONTACTS = {
-        email: 'your-email@example.com',
-        telegram: '@your_telegram',
-        whatsapp: '+34XXXXXXXXX'
+        email: 'vlad.devops.admin@gmail.com',
+        telegram: 'human_root',
+        zoomEmail: 'vlad.devops.admin@gmail.com'
     };
 
     var CONTACT_ICONS = {
         email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg>',
         telegram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7z"></path></svg>',
-        whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"></path></svg>'
+        zoom: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 7.75A2.75 2.75 0 0 1 6.75 5h6.5A2.75 2.75 0 0 1 16 7.75v8.5A2.75 2.75 0 0 1 13.25 19h-6.5A2.75 2.75 0 0 1 4 16.25v-8.5z"/><path d="M17.4 10.55 21 8.4c.45-.26 1-.04 1 .5v6.2c0 .54-.55.76-1 .5l-3.6-2.15v-2.9z"/></svg>'
     };
+
+    var ZOOM_ICON_SMALL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>';
 
     var i18n = window.PortfolioI18n;
     var currentLang = 'ru';
-    var lastBrief = null;
-    var mockupState = 'idle';
     var lastFocusedElement = null;
     var toastTimer = null;
+    var zoomPopover = null;
+    var zoomTrigger = null;
     var dom = {};
 
     function t(key) {
@@ -52,7 +50,7 @@
     }
 
     /* ==========================================================================
-       Broadcast & init
+       Init
        ========================================================================== */
 
     function cacheDom() {
@@ -60,19 +58,6 @@
         dom.menuToggle = document.getElementById('menu-toggle');
         dom.mobileDrawer = document.getElementById('mobile-drawer');
         dom.headerContacts = document.getElementById('header-contacts');
-        dom.runMockupBtn = document.getElementById('run-mockup-btn');
-        dom.mockupOutput = document.getElementById('mockup-output');
-        dom.mockupOutputText = document.getElementById('mockup-output-text');
-        dom.demoButton = document.getElementById('open-trainer-demo');
-        dom.briefForm = document.getElementById('brief-form');
-        dom.nameInput = document.getElementById('client-name');
-        dom.serviceSelect = document.getElementById('service-type');
-        dom.goalInput = document.getElementById('project-goal');
-        dom.goalError = document.getElementById('goal-error');
-        dom.resetBriefBtn = document.getElementById('reset-brief-btn');
-        dom.briefPreview = document.getElementById('brief-preview');
-        dom.briefPreviewText = document.getElementById('brief-preview-text');
-        dom.copyPreviewBtn = document.getElementById('copy-preview-btn');
         dom.contactLinks = document.getElementById('contact-links');
         dom.modalBackdrop = document.getElementById('app-modal');
         dom.modalDialog = dom.modalBackdrop ? dom.modalBackdrop.querySelector('.modal-dialog') : null;
@@ -89,12 +74,10 @@
         initLanguage();
         initReveal();
         initActiveNav();
-        initMockup();
         initServiceButtons();
         initProjectTiles();
         initLogoHome();
         initLogoTypewriter();
-        initBriefForm();
     }
 
     document.addEventListener('DOMContentLoaded', init);
@@ -111,10 +94,7 @@
             saved = null;
         }
 
-        var initial = (saved === 'en' || saved === 'ru')
-            ? saved
-            : (document.documentElement.lang === 'en' ? 'en' : 'ru');
-
+        var initial = (saved === 'en' || saved === 'ar') ? saved : 'ru';
         applyLanguage(initial, false);
 
         Array.prototype.forEach.call(dom.langButtons, function (button) {
@@ -126,8 +106,10 @@
     }
 
     function applyLanguage(lang, persist) {
-        currentLang = lang === 'en' ? 'en' : 'ru';
+        currentLang = (lang === 'en' || lang === 'ar') ? lang : 'ru';
+
         document.documentElement.setAttribute('lang', currentLang);
+        document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
 
         if (persist) {
             try {
@@ -138,8 +120,12 @@
         }
 
         document.title = t('meta.title');
-        var metaDescription = document.querySelector('meta[name="description"]');
-        if (metaDescription) metaDescription.setAttribute('content', t('meta.description'));
+        setMeta('name="description"', t('meta.description'));
+        setMeta('property="og:title"', t('meta.title'));
+        setMeta('property="og:description"', t('meta.description'));
+        setMeta('name="twitter:title"', t('meta.title'));
+        setMeta('name="twitter:description"', t('meta.description'));
+        setMeta('property="og:locale"', currentLang === 'ar' ? 'ar_AE' : (currentLang === 'en' ? 'en_US' : 'ru_RU'));
 
         document.querySelectorAll('[data-i18n]').forEach(function (element) {
             element.textContent = t(element.getAttribute('data-i18n'));
@@ -168,15 +154,19 @@
         });
 
         updateMenuLabel();
-        updateMockupText();
         renderHeaderContacts();
         renderContactLinks();
+
+        if (zoomPopover && !zoomPopover.hidden) closeZoomPopover(false);
 
         if (window.PortfolioProjects) {
             window.PortfolioProjects.render(currentLang);
         }
+    }
 
-        if (lastBrief) renderBriefPreview(lastBrief);
+    function setMeta(attributeSelector, value) {
+        var element = document.querySelector('meta[' + attributeSelector + ']');
+        if (element) element.setAttribute('content', value);
     }
 
     /* ==========================================================================
@@ -291,46 +281,6 @@
     }
 
     /* ==========================================================================
-       Python snippet mockup
-       ========================================================================== */
-
-    function initMockup() {
-        if (!dom.runMockupBtn) return;
-
-        dom.runMockupBtn.addEventListener('click', function () {
-            if (mockupState === 'running') return;
-
-            mockupState = 'running';
-            dom.runMockupBtn.disabled = true;
-            if (dom.mockupOutput) dom.mockupOutput.classList.remove('is-success');
-            if (dom.mockupOutputText) dom.mockupOutputText.textContent = t('showcase.running');
-
-            window.setTimeout(function () {
-                mockupState = 'success';
-                dom.runMockupBtn.disabled = false;
-                if (dom.mockupOutputText) dom.mockupOutputText.textContent = t('mockup.result');
-                if (dom.mockupOutput) dom.mockupOutput.classList.add('is-success');
-            }, 450);
-        });
-    }
-
-    function updateMockupText() {
-        if (!dom.mockupOutputText) return;
-
-        if (mockupState === 'success') {
-            dom.mockupOutputText.textContent = t('mockup.result');
-        } else if (mockupState === 'running') {
-            dom.mockupOutputText.textContent = t('showcase.running');
-        } else {
-            dom.mockupOutputText.textContent = t('showcase.outputDefault');
-        }
-
-        if (dom.mockupOutput) {
-            dom.mockupOutput.classList.toggle('is-success', mockupState === 'success');
-        }
-    }
-
-    /* ==========================================================================
        Service cards -> jump to contacts
        ========================================================================== */
 
@@ -350,11 +300,11 @@
 
     /* ==========================================================================
        Project tiles
-       Placeholder tiles (href="#") stay inert until a real link is pasted in.
+       Placeholder links (href="#") stay inert until a real link is pasted in.
        ========================================================================== */
 
     function initProjectTiles() {
-        document.querySelectorAll('.project-tile[href="#"]').forEach(function (tile) {
+        document.querySelectorAll('.project-tile__shot[href="#"]').forEach(function (tile) {
             tile.addEventListener('click', function (event) {
                 event.preventDefault();
             });
@@ -406,88 +356,8 @@
     }
 
     /* ==========================================================================
-       Brief builder
+       Copy helpers
        ========================================================================== */
-
-    function initBriefForm() {
-        if (!dom.briefForm) return;
-
-        dom.briefForm.addEventListener('submit', function (event) {
-            event.preventDefault();
-
-            var goal = dom.goalInput ? dom.goalInput.value.trim() : '';
-            if (goal.length < 10) {
-                showFormError(t('contact.form.errorGoal'));
-                if (dom.goalInput) dom.goalInput.focus();
-                return;
-            }
-
-            clearFormError();
-
-            lastBrief = {
-                name: dom.nameInput ? dom.nameInput.value.trim() : '',
-                serviceLabel: dom.serviceSelect && dom.serviceSelect.selectedIndex >= 0
-                    ? dom.serviceSelect.options[dom.serviceSelect.selectedIndex].textContent.trim()
-                    : '',
-                goal: goal
-            };
-
-            renderBriefPreview(lastBrief);
-
-            copyText(buildBriefText(lastBrief)).then(function (copied) {
-                showToast(copied ? t('toast.copied') : t('toast.copyFailed'));
-            });
-        });
-
-        if (dom.resetBriefBtn) {
-            dom.resetBriefBtn.addEventListener('click', function () {
-                dom.briefForm.reset();
-                lastBrief = null;
-                clearFormError();
-
-                if (dom.briefPreview) dom.briefPreview.hidden = true;
-                if (dom.briefPreviewText) dom.briefPreviewText.textContent = '';
-            });
-        }
-
-        if (dom.copyPreviewBtn) {
-            dom.copyPreviewBtn.addEventListener('click', function () {
-                if (!lastBrief) return;
-
-                copyText(buildBriefText(lastBrief)).then(function (copied) {
-                    showToast(copied ? t('toast.copied') : t('toast.copyFailed'));
-                });
-            });
-        }
-    }
-
-    function buildBriefText(data) {
-        return [
-            t('brief.title'),
-            '',
-            t('brief.name') + ': ' + (data.name || t('brief.empty')),
-            t('brief.service') + ': ' + data.serviceLabel,
-            t('brief.goal') + ': ' + data.goal
-        ].join('\n');
-    }
-
-    function renderBriefPreview(data) {
-        if (!dom.briefPreview || !dom.briefPreviewText) return;
-        dom.briefPreviewText.textContent = buildBriefText(data);
-        dom.briefPreview.hidden = false;
-    }
-
-    function showFormError(message) {
-        if (!dom.goalError) return;
-        dom.goalError.textContent = message;
-        dom.goalError.hidden = false;
-    }
-
-    function clearFormError() {
-        if (!dom.goalError) return;
-        dom.goalError.textContent = '';
-        dom.goalError.hidden = true;
-    }
 
     function copyText(text) {
         if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
@@ -527,17 +397,40 @@
 
     function contactItems(labels) {
         var email = String(CONTACTS.email || '').trim();
-        var telegram = String(CONTACTS.telegram || '').trim();
-        var telegramTarget = telegram.replace(/^@/, '');
-        var whatsapp = String(CONTACTS.whatsapp || '').trim();
-        var whatsappDigits = whatsapp.replace(/[^\d]/g, '');
-        var whatsappTarget = whatsappDigits.length >= 8 ? whatsappDigits : whatsapp.replace(/^\+/, '');
+        var telegram = String(CONTACTS.telegram || '').trim().replace(/^@/, '');
 
         return [
-            { key: 'email', label: labels.email, value: email, href: 'mailto:' + email, external: false },
-            { key: 'telegram', label: labels.telegram, value: telegram, href: 'https://t.me/' + telegramTarget, external: true },
-            { key: 'whatsapp', label: labels.whatsapp, value: whatsapp, href: 'https://wa.me/' + whatsappTarget, external: true }
+            {
+                key: 'email',
+                kind: 'link',
+                label: labels.email,
+                value: email,
+                href: 'mailto:' + email,
+                external: false
+            },
+            {
+                key: 'telegram',
+                kind: 'link',
+                label: labels.telegram,
+                value: '@' + telegram,
+                href: 'https://t.me/' + telegram,
+                external: true
+            },
+            {
+                key: 'zoom',
+                kind: 'action',
+                label: labels.zoom,
+                value: String(CONTACTS.zoomEmail || '').trim()
+            }
         ];
+    }
+
+    function contactLabels() {
+        return {
+            email: t('header.email'),
+            telegram: t('header.telegram'),
+            zoom: t('header.zoom')
+        };
     }
 
     function renderHeaderContacts() {
@@ -545,22 +438,30 @@
 
         dom.headerContacts.innerHTML = '';
 
-        contactItems({
-            email: t('header.email'),
-            telegram: t('header.telegram'),
-            whatsapp: t('header.whatsapp')
-        }).forEach(function (item) {
+        contactItems(contactLabels()).forEach(function (item) {
             if (!item.value) return;
 
-            var link = document.createElement('a');
-            link.className = 'header-contact header-contact--' + item.key;
-            link.href = item.href;
-            link.setAttribute('aria-label', item.label + ': ' + item.value);
+            var element;
 
-            if (item.external) {
-                link.target = '_blank';
-                link.rel = 'noopener noreferrer';
+            if (item.kind === 'action') {
+                element = document.createElement('button');
+                element.type = 'button';
+                element.setAttribute('aria-haspopup', 'dialog');
+                element.setAttribute('aria-expanded', 'false');
+                element.addEventListener('click', function () {
+                    toggleZoomPopover(element);
+                });
+            } else {
+                element = document.createElement('a');
+                element.href = item.href;
+                if (item.external) {
+                    element.target = '_blank';
+                    element.rel = 'noopener noreferrer';
+                }
             }
+
+            element.className = 'header-contact header-contact--' + item.key;
+            element.setAttribute('aria-label', item.label + ': ' + item.value);
 
             var icon = document.createElement('span');
             icon.className = 'header-contact__icon';
@@ -570,10 +471,11 @@
             var value = document.createElement('span');
             value.className = 'header-contact__value';
             value.textContent = item.value;
+            value.setAttribute('dir', 'ltr');
 
-            link.appendChild(icon);
-            link.appendChild(value);
-            dom.headerContacts.appendChild(link);
+            element.appendChild(icon);
+            element.appendChild(value);
+            dom.headerContacts.appendChild(element);
         });
     }
 
@@ -585,19 +487,31 @@
         contactItems({
             email: t('contact.links.email'),
             telegram: t('contact.links.telegram'),
-            whatsapp: t('contact.links.whatsapp')
+            zoom: t('contact.links.zoom')
         }).forEach(function (item) {
             if (!item.value) return;
 
-            var link = document.createElement('a');
-            link.className = 'contact-card contact-card--' + item.key;
-            link.href = item.href;
-            link.setAttribute('aria-label', item.label + ': ' + item.value);
+            var element;
 
-            if (item.external) {
-                link.target = '_blank';
-                link.rel = 'noopener noreferrer';
+            if (item.kind === 'action') {
+                element = document.createElement('button');
+                element.type = 'button';
+                element.setAttribute('aria-haspopup', 'dialog');
+                element.setAttribute('aria-expanded', 'false');
+                element.addEventListener('click', function () {
+                    toggleZoomPopover(element);
+                });
+            } else {
+                element = document.createElement('a');
+                element.href = item.href;
+                if (item.external) {
+                    element.target = '_blank';
+                    element.rel = 'noopener noreferrer';
+                }
             }
+
+            element.className = 'contact-card contact-card--' + item.key;
+            element.setAttribute('aria-label', item.label + ': ' + item.value);
 
             var icon = document.createElement('span');
             icon.className = 'contact-card__icon';
@@ -614,19 +528,146 @@
             var value = document.createElement('span');
             value.className = 'contact-card__value';
             value.textContent = item.value;
+            value.setAttribute('dir', 'ltr');
 
             var arrow = document.createElement('span');
             arrow.className = 'contact-card__arrow';
             arrow.setAttribute('aria-hidden', 'true');
-            arrow.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>';
+            arrow.innerHTML = ZOOM_ICON_SMALL;
 
             text.appendChild(label);
             text.appendChild(value);
-            link.appendChild(icon);
-            link.appendChild(text);
-            link.appendChild(arrow);
-            dom.contactLinks.appendChild(link);
+            element.appendChild(icon);
+            element.appendChild(text);
+            element.appendChild(arrow);
+            dom.contactLinks.appendChild(element);
         });
+    }
+
+    /* ==========================================================================
+       Zoom tip (popover) — a small, keyboard accessible panel with the email.
+       Zoom has no public profile URL here, so the email is the only target.
+       ========================================================================== */
+
+    function ensureZoomPopover() {
+        if (zoomPopover) return zoomPopover;
+
+        zoomPopover = document.createElement('div');
+        zoomPopover.className = 'zoom-popover';
+        zoomPopover.id = 'zoom-popover';
+        zoomPopover.setAttribute('role', 'dialog');
+        zoomPopover.setAttribute('aria-modal', 'false');
+        zoomPopover.hidden = true;
+        document.body.appendChild(zoomPopover);
+
+        zoomPopover.addEventListener('click', function (event) {
+            var copyButton = event.target.closest('[data-zoom-copy]');
+            if (copyButton) {
+                copyText(CONTACTS.zoomEmail).then(function (copied) {
+                    showToast(copied ? t('toast.copied') : t('toast.copyFailed'));
+                });
+                return;
+            }
+
+            if (event.target.closest('[data-zoom-close]')) {
+                closeZoomPopover(true);
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && zoomPopover && !zoomPopover.hidden) {
+                event.preventDefault();
+                closeZoomPopover(true);
+            }
+        });
+
+        document.addEventListener('click', function (event) {
+            if (!zoomPopover || zoomPopover.hidden) return;
+            if (zoomPopover.contains(event.target)) return;
+            if (zoomTrigger && zoomTrigger.contains(event.target)) return;
+            closeZoomPopover(false);
+        });
+
+        window.addEventListener('resize', function () {
+            if (zoomPopover && !zoomPopover.hidden) closeZoomPopover(false);
+        });
+
+        return zoomPopover;
+    }
+
+    function fillZoomPopover() {
+        var popover = ensureZoomPopover();
+        var email = CONTACTS.zoomEmail;
+
+        popover.innerHTML =
+            '<p class="zoom-popover__title" id="zoom-popover-title">' + escapeHtml(t('zoom.hint')) + '</p>' +
+            '<p class="zoom-popover__email" dir="ltr">' + escapeHtml(email) + '</p>' +
+            '<div class="zoom-popover__actions">' +
+                '<button type="button" class="zoom-popover__btn zoom-popover__btn--primary" data-zoom-copy>' +
+                    escapeHtml(t('zoom.copy')) +
+                '</button>' +
+                '<button type="button" class="zoom-popover__btn" data-zoom-close aria-label="' +
+                    escapeHtml(t('zoom.close')) + '">' +
+                    escapeHtml(t('zoom.close')) +
+                '</button>' +
+            '</div>';
+
+        popover.setAttribute('aria-labelledby', 'zoom-popover-title');
+    }
+
+    function toggleZoomPopover(trigger) {
+        if (zoomPopover && !zoomPopover.hidden && zoomTrigger === trigger) {
+            closeZoomPopover(true);
+            return;
+        }
+
+        openZoomPopover(trigger);
+    }
+
+    function openZoomPopover(trigger) {
+        fillZoomPopover();
+        zoomTrigger = trigger;
+        trigger.setAttribute('aria-expanded', 'true');
+
+        zoomPopover.hidden = false;
+        positionZoomPopover(trigger);
+
+        var copyButton = zoomPopover.querySelector('[data-zoom-copy]');
+        if (copyButton) copyButton.focus();
+    }
+
+    function closeZoomPopover(returnFocus) {
+        if (!zoomPopover || zoomPopover.hidden) return;
+
+        zoomPopover.hidden = true;
+
+        if (zoomTrigger) {
+            zoomTrigger.setAttribute('aria-expanded', 'false');
+            if (returnFocus) zoomTrigger.focus();
+            zoomTrigger = null;
+        }
+    }
+
+    function positionZoomPopover(trigger) {
+        var rect = trigger.getBoundingClientRect();
+        var margin = 12;
+        var width = Math.min(320, window.innerWidth - margin * 2);
+
+        zoomPopover.style.width = width + 'px';
+
+        var left = rect.left + (rect.width - width) / 2;
+        left = Math.max(margin, Math.min(left, window.innerWidth - width - margin));
+
+        var top = rect.bottom + 8;
+        zoomPopover.style.left = left + 'px';
+        zoomPopover.style.top = top + 'px';
+
+        var height = zoomPopover.offsetHeight;
+        if (top + height > window.innerHeight - margin) {
+            top = Math.max(margin, rect.top - height - 8);
+        }
+
+        zoomPopover.style.top = top + 'px';
     }
 
     /* ==========================================================================
@@ -652,8 +693,6 @@
                 trapFocus(event);
             }
         });
-
-        if (dom.demoButton) dom.demoButton.addEventListener('click', openTrainerDemo);
     }
 
     function openModal(title, content) {
@@ -706,52 +745,6 @@
             event.preventDefault();
             first.focus();
         }
-    }
-
-    /* ==========================================================================
-       Interactive trainer mockup (opened from the showcase banner)
-       ========================================================================== */
-
-    function openTrainerDemo() {
-        var wrapper = document.createElement('div');
-        wrapper.className = 'demo-trainer';
-        wrapper.innerHTML =
-            '<p class="demo-trainer__desc">' + escapeHtml(t('demo.desc')) + '</p>' +
-            '<div class="demo-trainer__fields">' +
-                '<div class="form-field">' +
-                    '<label class="form-label" for="demo-age">' + escapeHtml(t('demo.age')) + '</label>' +
-                    '<input class="form-input" id="demo-age" type="number" min="0" max="120" step="1" ' +
-                    'inputmode="numeric" value="45">' +
-                '</div>' +
-                '<div class="form-field">' +
-                    '<label class="form-label" for="demo-ticket">' + escapeHtml(t('demo.ticket')) + '</label>' +
-                    '<select class="form-input" id="demo-ticket">' +
-                        '<option value="yes">' + escapeHtml(t('demo.ticketYes')) + '</option>' +
-                        '<option value="no">' + escapeHtml(t('demo.ticketNo')) + '</option>' +
-                    '</select>' +
-                '</div>' +
-            '</div>' +
-            '<div class="mockup-output is-success">' +
-                '<span class="mockup-output__prompt">&gt;&gt;&gt;</span>' +
-                '<span class="mockup-output__text" id="demo-output-text"></span>' +
-            '</div>';
-
-        openModal(t('demo.title'), wrapper);
-
-        var ageInput = wrapper.querySelector('#demo-age');
-        var ticketSelect = wrapper.querySelector('#demo-ticket');
-        var output = wrapper.querySelector('#demo-output-text');
-
-        function updateDemoOutput() {
-            var age = parseInt(ageInput.value, 10);
-            var hasTicket = ticketSelect.value === 'yes';
-            var granted = !isNaN(age) && age >= 18 && hasTicket;
-            output.textContent = granted ? t('demo.granted') : t('demo.denied');
-        }
-
-        ageInput.addEventListener('input', updateDemoOutput);
-        ticketSelect.addEventListener('change', updateDemoOutput);
-        updateDemoOutput();
     }
 
     /* ==========================================================================

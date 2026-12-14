@@ -1,7 +1,8 @@
 /* ==========================================================================
    Theme Switching (Light / Dark)
-   - Persists the choice in localStorage
-   - Falls back to prefers-color-scheme until the user chooses explicitly
+   - Light is always the default for a first visit
+   - The user choice is persisted in localStorage
+   - No system (prefers-color-scheme) detection: the site never follows it
    - Adds a short transition class so colours change smoothly
    ========================================================================== */
 
@@ -11,7 +12,6 @@
     var STORAGE_KEY = 'portfolio_theme';
     var TRANSITION_CLASS = 'theme-transitioning';
     var root = document.documentElement;
-    var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
     var button = document.getElementById('theme-toggle');
     var transitionTimer = null;
 
@@ -52,6 +52,11 @@
 
         root.setAttribute('data-theme', theme);
         syncButton(theme);
+
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) {
+            themeColor.setAttribute('content', theme === 'dark' ? '#0e1015' : '#ffffff');
+        }
     }
 
     if (button) {
@@ -62,21 +67,6 @@
         });
     }
 
-    if (media) {
-        var onSystemThemeChange = function (event) {
-            if (!readSavedTheme()) {
-                applyTheme(event.matches ? 'dark' : 'light', true);
-            }
-        };
-
-        if (typeof media.addEventListener === 'function') {
-            media.addEventListener('change', onSystemThemeChange);
-        } else if (typeof media.addListener === 'function') {
-            media.addListener(onSystemThemeChange);
-        }
-    }
-
-    /* The inline script in <head> already picked the initial theme; keep the
-       button state in sync with it. */
-    applyTheme(currentTheme(), false);
+    /* Light is the default. Only an explicit saved choice can restore dark. */
+    applyTheme(readSavedTheme() || 'light', false);
 })();

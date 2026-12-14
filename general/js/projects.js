@@ -93,7 +93,7 @@
 
         return '<div class="project-card__media">' +
                 '<img class="project-card__img" src="' + image + '" alt="' + title +
-                '" loading="lazy" width="640" height="400">' +
+                '" loading="lazy" decoding="async" draggable="false" width="640" height="400">' +
             '</div>' +
             '<div class="project-card__body">' +
                 '<h3 class="project-card__title">' + title + '</h3>' +

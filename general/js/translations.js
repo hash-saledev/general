@@ -1,7 +1,8 @@
 /* ==========================================================================
-   Centralized Translations (RU / EN)
+   Centralized Translations (RU / EN / AR)
    Every interface string lives here. Element text is applied through
-   data-i18n, data-i18n-html, data-i18n-aria and data-i18n-placeholder.
+   data-i18n, data-i18n-html, data-i18n-aria, data-i18n-alt and
+   data-i18n-placeholder.
    ========================================================================== */
 
 (function () {
@@ -25,16 +26,13 @@
                 mobileNav: 'Мобильная навигация',
                 contactsBar: 'Контактные данные',
                 featuresRow: 'Ключевые качества разработки',
-                codeMockup: 'Предпросмотр кода Python Trainer',
                 modalClose: 'Закрыть окно',
                 techStack: 'Используемые технологии'
             },
 
             nav: {
-                about: 'Обо мне',
                 projects: 'Проекты',
                 services: 'Услуги',
-                benefits: 'Преимущества',
                 process: 'Процесс',
                 contact: 'Контакты'
             },
@@ -42,7 +40,14 @@
             header: {
                 email: 'Email',
                 telegram: 'Telegram',
-                whatsapp: 'WhatsApp'
+                zoom: 'Zoom'
+            },
+
+            zoom: {
+                hint: 'Найдите меня в Zoom по email:',
+                copy: 'Скопировать адрес',
+                copied: 'Адрес электронной почты скопирован',
+                close: 'Закрыть подсказку'
             },
 
             hero: {
@@ -62,23 +67,6 @@
                 aiAgents: { strong: 'Внедрение ИИ, ИИ-агентов' },
                 dataAI: { strong: 'Интеллектуальная ИИ работа с оптимизацией базы данных / клиентов', sub: 'маркетинговое решение' },
                 support: { strong: 'Поддержка проекта', sub: 'после запуска и развитие' }
-            },
-
-            about: {
-                eyebrow: 'О подходе',
-                title: 'Разработка с фокусом на качество и результат',
-                lead: 'Я создаю веб-сайты и интерфейсы, в которых чистый код сочетается с продуманным пользовательским опытом. Каждый проект строится вокруг задач клиента: понятная структура, высокая скорость загрузки и безупречная работа на любом экране.',
-                pillResponsive: 'Адаптивная вёрстка',
-                card1: {
-                    label: 'Архитектура',
-                    title: 'Без лишних зависимостей',
-                    desc: 'Сайты создаются на нативных веб-технологиях: никаких тяжёлых библиотек, мгновенный отклик интерфейса и лёгкая поддержка кода в будущем.'
-                },
-                card2: {
-                    label: 'Прозрачность',
-                    title: 'Понятные этапы работы',
-                    desc: 'От обсуждения идеи и согласования визуальной концепции до тестирования на разных устройствах и аккуратной передачи готового проекта.'
-                }
             },
 
             projects: {
@@ -102,8 +90,7 @@
                     ai: {
                         title: 'AI-решение',
                         desc: 'ИИ-агент или интеграция ИИ в бизнес-процессы: помощники, обработка заявок, аналитика.'
-                    }
-,
+                    },
                     store: {
                         title: 'Интернет-магазин',
                         desc: 'Каталог, корзина и приём заказов: удобный магазин с адаптивной вёрсткой и понятной логикой покупки.'
@@ -119,7 +106,8 @@
                     dashboard: {
                         title: 'Дашборд / аналитика',
                         desc: 'Панель управления с графиками, метриками и данными для контроля бизнес-процессов.'
-                    }                },
+                    }
+                },
                 catalogTitle: 'Каталог выполненных сайтов',
                 countNone: 'Проектов пока нет',
                 countOne: '{n} проект',
@@ -132,34 +120,6 @@
                 },
                 view: 'Подробнее',
                 visit: 'Открыть сайт'
-            },
-
-            showcase: {
-                tag: 'Интерактивный макет',
-                title: 'Python Trainer',
-                desc: 'Интерактивный тренажер для изучения Python с подсветкой синтаксиса и умными отступами прямо в браузере.',
-                btnDemo: 'Интерактивный просмотр',
-                btnOrder: 'Заказать похожий проект',
-                runCode: 'Запустить',
-                codeAccessGranted: '"Вход открыт"',
-                codeAccessDenied: '"Вход закрыт"',
-                outputDefault: 'Нажмите «Запустить», чтобы увидеть результат',
-                running: 'Выполняется…'
-            },
-
-            mockup: {
-                result: 'Вход открыт'
-            },
-
-            demo: {
-                title: 'Интерактивный макет Python Trainer',
-                desc: 'Компактная версия интерактивного тренажёра: измените возраст или наличие билета — условие выполнится и покажет результат.',
-                age: 'Возраст',
-                ticket: 'Билет',
-                ticketYes: 'Есть',
-                ticketNo: 'Нет',
-                granted: 'Вход открыт',
-                denied: 'Вход закрыт'
             },
 
             services: {
@@ -195,38 +155,6 @@
                 }
             },
 
-            benefits: {
-                eyebrow: 'Преимущества',
-                title: 'Почему стоит работать со мной',
-                subtitle: 'Внимание к каждой детали интерфейса и бережное отношение к задачам вашего проекта.',
-                items: {
-                    individual: {
-                        title: 'Индивидуальный подход',
-                        desc: 'Дизайн и структура проектируются под конкретную цель бизнеса, а не собираются по обезличенному шаблону.'
-                    },
-                    design: {
-                        title: 'Современный дизайн',
-                        desc: 'Чистая типографика, сбалансированная композиция, мягкие акценты и визуальная лёгкость в светлой и тёмной темах.'
-                    },
-                    responsive: {
-                        title: 'Адаптация под все устройства',
-                        desc: 'Интерфейс одинаково удобно читается и работает на широких мониторах, ноутбуках, планшетах и смартфонах.'
-                    },
-                    usability: {
-                        title: 'Удобство использования',
-                        desc: 'Понятная навигация, логичный порядок блоков и доступность элементов помогают посетителю быстро найти нужное и оставить заявку.'
-                    },
-                    detail: {
-                        title: 'Внимание к деталям',
-                        desc: 'Выверенные отступы, плавные состояния наведения, аккуратные микроанимации и предсказуемое поведение всех кнопок и ссылок.'
-                    },
-                    support: {
-                        title: 'Поддержка после разработки',
-                        desc: 'Помощь с обновлениями контента, добавлением новых блоков и развитием сайта, если это предусмотрено договорённостями по проекту.'
-                    }
-                }
-            },
-
             process: {
                 eyebrow: 'Этапы сотрудничества',
                 title: 'Процесс работы',
@@ -250,39 +178,16 @@
             contact: {
                 eyebrow: 'Связаться',
                 title: 'Готовы обсудить ваш проект?',
-                lead: 'Сформируйте краткое описание задачи с помощью формы — готовый текст брифа можно скопировать в один клик и отправить удобным для вас способом.',
-                note: 'Соберите бриф в форме — готовый текст можно скопировать и отправить в любом удобном мессенджере или по почте.',
                 links: {
                     email: 'Почта',
                     telegram: 'Telegram',
-                    whatsapp: 'WhatsApp'
-                },
-                form: {
-                    nameLabel: 'Как к вам обращаться',
-                    namePlaceholder: 'Имя или название компании',
-                    serviceLabel: 'Тип проекта',
-                    goalLabel: 'Кратко о задаче',
-                    goalPlaceholder: 'Опишите цель сайта, желаемые разделы или примеры, которые вам нравятся...',
-                    submitBtn: 'Сформировать и скопировать бриф',
-                    resetBtn: 'Очистить',
-                    previewTitle: 'Готовый текст заявки',
-                    copyAgain: 'Скопировать ещё раз',
-                    errorGoal: 'Пожалуйста, опишите задачу хотя бы в 10 символах.'
+                    zoom: 'Zoom'
                 }
             },
 
-            brief: {
-                title: 'Заявка на разработку сайта',
-                name: 'Имя',
-                service: 'Тип проекта',
-                goal: 'Задача',
-                empty: 'не указано'
-            },
-
             toast: {
-                copied: 'Бриф скопирован в буфер обмена',
-                copyFailed: 'Не удалось скопировать автоматически — текст выделен ниже',
-                serviceAdded: 'Услуга добавлена в форму — опишите задачу'
+                copied: 'Скопировано в буфер обмена',
+                copyFailed: 'Не удалось скопировать автоматически — скопируйте адрес вручную'
             },
 
             footer: {
@@ -308,16 +213,13 @@
                 mobileNav: 'Mobile navigation',
                 contactsBar: 'Contact details',
                 featuresRow: 'Core development qualities',
-                codeMockup: 'Python Trainer code preview',
                 modalClose: 'Close dialog',
                 techStack: 'Technologies used'
             },
 
             nav: {
-                about: 'About',
                 projects: 'Projects',
                 services: 'Services',
-                benefits: 'Why me',
                 process: 'Process',
                 contact: 'Contact'
             },
@@ -325,7 +227,14 @@
             header: {
                 email: 'Email',
                 telegram: 'Telegram',
-                whatsapp: 'WhatsApp'
+                zoom: 'Zoom'
+            },
+
+            zoom: {
+                hint: 'Find me on Zoom by email:',
+                copy: 'Copy the address',
+                copied: 'Email address copied',
+                close: 'Close the tip'
             },
 
             hero: {
@@ -345,23 +254,6 @@
                 aiAgents: { strong: 'AI adoption & AI agents' },
                 dataAI: { strong: 'Intelligent AI-driven database / customer optimization', sub: 'marketing solution' },
                 support: { strong: 'Project support', sub: 'after launch and growth' }
-            },
-
-            about: {
-                eyebrow: 'Approach',
-                title: 'Development focused on quality and results',
-                lead: 'I build websites and interfaces where clean code meets a thoughtful user experience. Every project is shaped around the client’s goals: a clear structure, fast loading and flawless performance on any screen.',
-                pillResponsive: 'Responsive layout',
-                card1: {
-                    label: 'Architecture',
-                    title: 'No unnecessary dependencies',
-                    desc: 'Sites are built with native web technologies: no heavy libraries, instant interface response and code that stays easy to maintain.'
-                },
-                card2: {
-                    label: 'Transparency',
-                    title: 'A clear process',
-                    desc: 'From discussing the idea and agreeing on the visual concept to testing across devices and handing over the finished project.'
-                }
             },
 
             projects: {
@@ -402,23 +294,7 @@
                         title: 'Dashboard / analytics',
                         desc: 'A control panel with charts, metrics and data to monitor business processes.'
                     }
-,
-                    store: {
-                        title: 'Online store',
-                        desc: 'A catalog, cart and order flow: a convenient store with a responsive layout and clear purchase logic.'
-                    },
-                    portfolio: {
-                        title: 'Portfolio / personal brand',
-                        desc: 'A business card or portfolio site: projects, skills and contacts in one place.'
-                    },
-                    bot: {
-                        title: 'Telegram bot / automation',
-                        desc: 'A chatbot or communication automation in Telegram: replies, lead capture and service integrations.'
-                    },
-                    dashboard: {
-                        title: 'Dashboard / analytics',
-                        desc: 'A control panel with charts, metrics and data to monitor business processes.'
-                    }                },
+                },
                 catalogTitle: 'Completed website catalog',
                 countNone: 'No projects yet',
                 countOne: '{n} project',
@@ -431,34 +307,6 @@
                 },
                 view: 'Details',
                 visit: 'Visit site'
-            },
-
-            showcase: {
-                tag: 'Interactive mockup',
-                title: 'Python Trainer',
-                desc: 'An interactive trainer for learning Python with syntax highlighting and smart indentation right in the browser.',
-                btnDemo: 'Interactive preview',
-                btnOrder: 'Order a similar project',
-                runCode: 'Run',
-                codeAccessGranted: '"Access granted"',
-                codeAccessDenied: '"Access denied"',
-                outputDefault: 'Press “Run” to see the result',
-                running: 'Running…'
-            },
-
-            mockup: {
-                result: 'Access granted'
-            },
-
-            demo: {
-                title: 'Python Trainer interactive mockup',
-                desc: 'A compact version of the interactive trainer: change the age or the ticket state and the condition will run and show the result.',
-                age: 'Age',
-                ticket: 'Ticket',
-                ticketYes: 'Yes',
-                ticketNo: 'No',
-                granted: 'Access granted',
-                denied: 'Access denied'
             },
 
             services: {
@@ -494,38 +342,6 @@
                 }
             },
 
-            benefits: {
-                eyebrow: 'Advantages',
-                title: 'Why work with me',
-                subtitle: 'Attention to every interface detail and care for the goals of your project.',
-                items: {
-                    individual: {
-                        title: 'An individual approach',
-                        desc: 'Design and structure are shaped around a specific business goal rather than assembled from an impersonal template.'
-                    },
-                    design: {
-                        title: 'Modern design',
-                        desc: 'Clean typography, balanced composition, soft accents and visual lightness in both light and dark themes.'
-                    },
-                    responsive: {
-                        title: 'Adapted to every device',
-                        desc: 'The interface is equally comfortable to read and use on wide monitors, laptops, tablets and smartphones.'
-                    },
-                    usability: {
-                        title: 'Ease of use',
-                        desc: 'Clear navigation, a logical block order and accessible elements help visitors find what they need and get in touch quickly.'
-                    },
-                    detail: {
-                        title: 'Attention to detail',
-                        desc: 'Careful spacing, smooth hover states, tidy micro-animations and predictable behaviour for every button and link.'
-                    },
-                    support: {
-                        title: 'Support after launch',
-                        desc: 'Help with content updates, new blocks and site growth when this is part of the project agreement.'
-                    }
-                }
-            },
-
             process: {
                 eyebrow: 'How we work',
                 title: 'Work process',
@@ -549,44 +365,208 @@
             contact: {
                 eyebrow: 'Contact',
                 title: 'Ready to discuss your project?',
-                lead: 'Describe your task with the form — the finished brief can be copied in one click and sent whichever way suits you.',
-                note: 'Build your brief in the form — the finished text can be copied and sent through any messenger or email you prefer.',
                 links: {
                     email: 'Email',
                     telegram: 'Telegram',
-                    whatsapp: 'WhatsApp'
-                },
-                form: {
-                    nameLabel: 'Your name',
-                    namePlaceholder: 'Name or company',
-                    serviceLabel: 'Project type',
-                    goalLabel: 'About the task',
-                    goalPlaceholder: 'Describe the site’s goal, the sections you need or examples you like...',
-                    submitBtn: 'Build and copy the brief',
-                    resetBtn: 'Clear',
-                    previewTitle: 'Your request text',
-                    copyAgain: 'Copy again',
-                    errorGoal: 'Please describe the task in at least 10 characters.'
+                    zoom: 'Zoom'
                 }
             },
 
-            brief: {
-                title: 'Website project brief',
-                name: 'Name',
-                service: 'Project type',
-                goal: 'Task',
-                empty: 'not specified'
-            },
-
             toast: {
-                copied: 'Brief copied to clipboard',
-                copyFailed: 'Automatic copying failed — the text is selected below',
-                serviceAdded: 'Service added to the form — describe your task'
+                copied: 'Copied to clipboard',
+                copyFailed: 'Automatic copying failed — copy the address manually'
             },
 
             footer: {
                 copy: '© 2024–2026 DEV.PORTFOLIO. Built with care for clean code.',
                 top: 'Back to top ↑'
+            }
+        },
+
+        ar: {
+            meta: {
+                title: 'DEV.PORTFOLIO — مطوّر ويب',
+                description: 'معرض أعمال تجاري لمطوّر ويب: إنشاء مواقع متجاوبة وصفحات هبوط وتطبيقات ويب باستخدام HTML5 وCSS3 وجافاسكريبت حديثة.'
+            },
+
+            a11y: {
+                skipToContent: 'انتقل إلى المحتوى الرئيسي',
+                logoHome: 'DEV.PORTFOLIO — إلى الأعلى',
+                mainNav: 'القائمة الرئيسية',
+                langGroup: 'اختيار اللغة',
+                themeToggle: 'تبديل مظهر الألوان',
+                menuOpen: 'فتح القائمة',
+                menuClose: 'إغلاق القائمة',
+                mobileNav: 'قائمة الجوال',
+                contactsBar: 'بيانات التواصل',
+                featuresRow: 'القدرات الأساسية في التطوير',
+                modalClose: 'إغلاق النافذة',
+                techStack: 'التقنيات المستخدمة'
+            },
+
+            nav: {
+                projects: 'المشاريع',
+                services: 'الخدمات',
+                process: 'مراحل العمل',
+                contact: 'تواصل'
+            },
+
+            header: {
+                email: 'البريد الإلكتروني',
+                telegram: 'تليجرام',
+                zoom: 'زوم'
+            },
+
+            zoom: {
+                hint: 'تجدني على Zoom عبر البريد الإلكتروني:',
+                copy: 'نسخ العنوان',
+                copied: 'تم نسخ البريد الإلكتروني',
+                close: 'إغلاق التلميح'
+            },
+
+            hero: {
+                badge: 'تطوير ويب متكامل',
+                title: 'أؤتمت المهام الروتينية وأنشئ <strong>حلولاً رقمية</strong><br>توفّر وقتك لأعمالك',
+                subtitle: 'أنشئ حلولاً رقمية للأعمال: مواقع ومنتجات ويب، وعرض المنتجات بنمذجة ثلاثية الأبعاد، وواجهات تفاعلية وأدوات تزيد انتشار العلامة التجارية.',
+                ctaSecondary: 'عرض المشاريع',
+                visualAlt: 'رسم توضيحي: رأس منحوت نصفه بتفاصيل منخفضة ومعه أدوات النحت'
+            },
+
+            features: {
+                responsive: { strong: 'متجاوب', sub: 'مع كل الأجهزة' },
+                product3d: { strong: 'عرض المنتجات ثلاثي الأبعاد' },
+                brand: { strong: 'انتشار رقمي للعلامة التجارية' },
+                turnkey: { strong: 'جاهز', sub: 'حلول متكاملة' },
+                process: { strong: 'تحسين العمليات اليومية', sub: 'للأعمال' },
+                aiAgents: { strong: 'تطبيق الذكاء الاصطناعي ووكلاء الذكاء' },
+                dataAI: { strong: 'عمل ذكي بالذكاء الاصطناعي مع تحسين قواعد البيانات والعملاء', sub: 'حل تسويقي' },
+                support: { strong: 'دعم المشروع', sub: 'بعد الإطلاق والتطوير' }
+            },
+
+            projects: {
+                eyebrow: 'أعمالي',
+                title: 'مشاريعي',
+                subtitle: 'مواقع ومنتجات ويب أنجزتها: من صفحات الهبوط إلى التطبيقات مع الأتمتة.',
+                preview: 'فتح المشروع في تبويب جديد',
+                tiles: {
+                    landing: {
+                        title: 'صفحة هبوط',
+                        desc: 'موقع من صفحة واحدة لإطلاق منتج أو خدمة: هيكل واضح وتركيز على العرض وبداية سريعة.'
+                    },
+                    corporate: {
+                        title: 'موقع شركة',
+                        desc: 'موقع متعدد الصفحات للشركة: الخدمات والحالات وانتقال واضح للعملاء.'
+                    },
+                    webapp: {
+                        title: 'تطبيق ويب',
+                        desc: 'واجهة تفاعلية مع حساب شخصي وبيانات وأتمتة للعمليات. تطبيقات تعليمية، منصات تعلّم تفاعلية، تدريبات إلكترونية وحلول رقمية تعليمية.'
+                    },
+                    ai: {
+                        title: 'حل بالذكاء الاصطناعي',
+                        desc: 'وكيل ذكاء اصطناعي أو دمج الذكاء الاصطناعي في عمليات الأعمال: مساعدون ومعالجة الطلبات وتحليلات.'
+                    },
+                    store: {
+                        title: 'متجر إلكتروني',
+                        desc: 'كتالوج وسلة وتلقّي طلبات: متجر سهل بتصميم متجاوب وتجربة شراء واضحة.'
+                    },
+                    portfolio: {
+                        title: 'معرض أعمال أو علامة شخصية',
+                        desc: 'موقع بطاقة أو معرض أعمال لمختص أو استوديو: المشاريع والمهارات وبيانات التواصل في مكان واحد.'
+                    },
+                    bot: {
+                        title: 'بوت تليجرام أو أتمتة',
+                        desc: 'بوت محادثة أو أتمتة التواصل في تليجرام: ردود وتلقّي طلبات وتكامل مع خدمات.'
+                    },
+                    dashboard: {
+                        title: 'لوحة تحكم وتحليلات',
+                        desc: 'لوحة إدارة بمخططات ومؤشرات وبيانات لمتابعة عمليات الأعمال.'
+                    }
+                },
+                catalogTitle: 'كتالوج المواقع المنجزة',
+                countNone: 'لا توجد مشاريع بعد',
+                countOne: '{n} مشروع',
+                countFew: '{n} مشاريع',
+                countMany: '{n} مشروعاً',
+                empty: {
+                    title: 'الكتالوج قيد التحديث',
+                    desc: 'ستظهر هنا الأعمال المنجزة مع روابط المواقع الجاهزة.',
+                    cta: 'ناقش مشروعك'
+                },
+                view: 'التفاصيل',
+                visit: 'فتح الموقع'
+            },
+
+            services: {
+                eyebrow: 'الخدمات',
+                title: 'كيف أساعد أعمالك',
+                subtitle: 'أختار الشكل المناسب لموقعك حسب هدفك — من صفحة واحدة موجزة إلى موقع شركة منظم.',
+                orderBtn: 'ناقش هذه الخدمة',
+                items: {
+                    scratch: {
+                        title: 'تطوير مواقع من الصفر',
+                        desc: 'دورة كاملة لإنشاء واجهة ويب: هيكل مدروس وأسلوب بصري خاص وتنفيذ نظيف وتفاعل.'
+                    },
+                    card: {
+                        title: 'دعم وتطوير المشاريع الإلكترونية',
+                        desc: 'صيانة تقنية وتحسين الأداء وتحديث الوظائف وإضافة حلول جديدة لضمان عمل موقعك بثبات وكفاءة.'
+                    },
+                    landing: {
+                        title: 'صفحات الهبوط',
+                        desc: 'صفحات هبوط تركّز على التحويل لمنتج أو خدمة أو إطلاق، بتركيز واضح ودعوات مباشرة للتواصل وتحميل سريع.'
+                    },
+                    business: {
+                        title: 'حلول ذكية وقواعد بيانات وأتمتة',
+                        desc: 'تطوير قواعد البيانات وربطها، وتطبيق أدوات الذكاء الاصطناعي وأتمتة عمليات الأعمال.'
+                    },
+                    corporate: {
+                        title: 'حلول مؤسسية لأعمالك',
+                        desc: 'مواقع شركات حديثة تبني صورة مهنية للشركة وتعرض خدماتك ومنتجاتك وتساعد على جذب العملاء وبناء الثقة في أعمالك.'
+                    },
+                    redesign: {
+                        title: 'AI — الذكاء الاصطناعي',
+                        desc: 'وكيل ذكاء اصطناعي. نطبّق تقنيات الذكاء الاصطناعي الحديثة في منتجات الويب وعمليات الأعمال، وننشئ مساعدين أذكياء ونؤتمت المهام ونطوّر حلول الذكاء الاصطناعي.'
+                    }
+                }
+            },
+
+            process: {
+                eyebrow: 'مراحل التعاون',
+                title: 'مراحل العمل',
+                subtitle: 'مسار واضح ومتوقع من الفكرة الأولى إلى موقع جاهز.',
+                steps: {
+                    step1: {
+                        title: 'مناقشة المهمة',
+                        desc: 'ندرس أهداف المنتج أو الموقع والجمهور المستهدف والأقسام المطلوبة والتركيز المطلوب.'
+                    },
+                    step2: {
+                        title: 'تطوير منتج أو موقع خاص',
+                        desc: 'نطبّق أحدث حلول الذكاء الاصطناعي ونحسّن قاعدة العملاء ونتكامل مع منتجات أخرى.'
+                    },
+                    step3: {
+                        title: 'الاختبار وتسليم المشروع',
+                        desc: 'نختبر المشروع ونعرضه عليك ونعتمده ونشرح كل شيء ببساطة وننقل جميع الحقوق إليك. وبحسب الاتفاق يمكننا متابعة دعم المشروع.'
+                    }
+                }
+            },
+
+            contact: {
+                eyebrow: 'تواصل',
+                title: 'هل أنت مستعد لمناقشة مشروعك؟',
+                links: {
+                    email: 'البريد الإلكتروني',
+                    telegram: 'تليجرام',
+                    zoom: 'زوم'
+                }
+            },
+
+            toast: {
+                copied: 'تم النسخ إلى الحافظة',
+                copyFailed: 'فشل النسخ التلقائي — انسخ العنوان يدوياً'
+            },
+
+            footer: {
+                copy: 'صُنع بعناية للكود النظيف. ‎© 2024–2026 DEV.PORTFOLIO‎',
+                top: 'إلى الأعلى ↑'
             }
         }
     };
@@ -606,7 +586,7 @@
 
     window.PortfolioI18n = {
         translations: TRANSLATIONS,
-        languages: ['ru', 'en'],
+        languages: ['ru', 'en', 'ar'],
         t: translate
     };
 })();
